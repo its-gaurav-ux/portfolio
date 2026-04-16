@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B89A6A; --gold-light: #D4B896;
+    --dark: #1A1814; --mid: #3A3630; --muted: #7A746C;
+    --cream: #F5F1EB; --cream2: #EDE8E0; --white: #FDFCFA;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--white); color: var(--dark); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 3rem;
+    background: rgba(253,252,250,0.9); backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(184,154,106,0.2);
+    animation: fadeDown 0.8s ease both;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.3rem; font-weight: 300; letter-spacing: 0.08em; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 6rem 3rem 3rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -10%; right: -5%;
+    width: 55vw; height: 110vh;
+    background: var(--cream);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; animation: fadeUp 0.9s 0.2s ease both; }
+  .hero-name { font-family: var(--serif); font-size: clamp(2.8rem, 5.5vw, 5rem); font-weight: 300; line-height: 1.05; animation: fadeUp 0.9s 0.35s ease both; }
+  .hero-name em { font-style: italic; color: var(--gold); }
+  .hero-tagline { font-size: 1rem; color: var(--muted); line-height: 1.75; margin: 1.75rem 0 2.5rem; max-width: 440px; font-weight: 300; animation: fadeUp 0.9s 0.5s ease both; }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.9s 0.65s ease both; }
+  .btn-primary { padding: 0.85rem 2rem; background: var(--dark); color: var(--white); font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.2s; }
+  .btn-primary:hover { background: var(--gold); }
+  .btn-outline { padding: 0.85rem 2rem; background: transparent; color: var(--dark); font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--dark); cursor: pointer; transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-image { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; animation: fadeUp 0.9s 0.4s ease both; }
+  .avatar-frame { width: 300px; height: 360px; background: linear-gradient(160deg, var(--cream2), var(--cream)); border: 1px solid rgba(184,154,106,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; gap: 0.75rem; }
+  .avatar-frame::before { content: ''; position: absolute; top: -12px; left: -12px; right: 12px; bottom: 12px; border: 1px solid rgba(184,154,106,0.25); }
+  .avatar-initials { font-family: var(--serif); font-size: 4.5rem; font-weight: 300; color: var(--gold-light); letter-spacing: 0.05em; }
+  .avatar-cert { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); text-align: center; padding: 0 1.5rem; line-height: 1.6; }
+
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; animation: fadeUp 0.9s 0.8s ease both; }
+  .stat-num { font-family: var(--serif); font-size: 2.2rem; font-weight: 300; color: var(--dark); display: block; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+  section { padding: 5rem 3rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem; }
+  .section-title em { font-style: italic; }
+  .divider { width: 48px; height: 1px; background: var(--gold); margin-bottom: 2rem; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .about-bio { font-size: 0.95rem; color: var(--muted); line-height: 1.9; font-weight: 300; }
+  .about-bio + .about-bio { margin-top: 1rem; }
+
+  .skills-block { margin-top: 0.5rem; }
+  .skills-category { margin-bottom: 1.25rem; }
+  .skills-cat-label { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+  .skills-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag { font-size: 0.75rem; padding: 0.35rem 0.75rem; background: var(--cream); border: 0.5px solid var(--cream2); color: var(--mid); letter-spacing: 0.03em; }
+
+  .work-section { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+  .project-card { background: var(--white); border: 0.5px solid rgba(184,154,106,0.2); padding: 2rem 2.5rem; position: relative; overflow: hidden; transition: transform 0.3s; }
+  .project-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.35s ease; }
+  .project-card:hover { transform: translateY(-3px); }
+  .project-card:hover::after { width: 100%; }
+  .project-tag { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+  .project-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; margin-bottom: 0.75rem; }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+  .project-bullets { margin-top: 1rem; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+  .project-bullets li { font-size: 0.78rem; color: var(--muted); padding-left: 1rem; position: relative; }
+  .project-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 0.65rem; }
+
+  .exp-timeline { margin-top: 2.5rem; }
+  .exp-item { display: grid; grid-template-columns: 140px 1fr; gap: 2rem; padding: 2rem 0; border-top: 0.5px solid var(--cream2); }
+  .exp-year { font-size: 0.75rem; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; padding-top: 0.2rem; }
+  .exp-role { font-family: var(--serif); font-size: 1.25rem; font-weight: 400; margin-bottom: 0.2rem; }
+  .exp-company { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .exp-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+
+  .certs-section { background: var(--cream); }
+  .certs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+  .cert-card { background: var(--white); border: 0.5px solid rgba(184,154,106,0.2); padding: 1.5rem; position: relative; }
+  .cert-icon { font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--gold); font-family: var(--serif); font-weight: 300; }
+  .cert-title { font-size: 0.88rem; font-weight: 500; color: var(--dark); margin-bottom: 0.35rem; line-height: 1.4; }
+  .cert-sub { font-size: 0.75rem; color: var(--muted); }
+
+  .contact-section { background: var(--dark); color: var(--white); text-align: center; padding: 5rem 3rem; }
+  .contact-section .section-title { color: var(--white); }
+  .contact-section .section-label { color: var(--gold-light); }
+  .contact-desc { font-size: 1rem; color: rgba(255,255,255,0.5); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.8; font-weight: 300; }
+  .contact-email { font-family: var(--serif); font-size: 1.4rem; color: var(--gold-light); text-decoration: none; border-bottom: 1px solid rgba(184,154,106,0.3); padding-bottom: 0.2rem; transition: color 0.2s; display: inline-block; margin-bottom: 0.5rem; }
+  .contact-email:hover { color: var(--white); }
+  .contact-phone { font-size: 0.85rem; color: rgba(255,255,255,0.35); margin-top: 0.5rem; letter-spacing: 0.05em; }
+  .social-links { display: flex; gap: 2rem; justify-content: center; margin-top: 2.5rem; list-style: none; }
+  .social-links a { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .social-links a:hover { color: var(--gold-light); }
+  .contact-meta { margin-top: 2.5rem; display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
+  .meta-item { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+  .meta-item span { display: block; color: rgba(255,255,255,0.6); margin-top: 0.25rem; font-size: 0.82rem; text-transform: none; letter-spacing: 0; }
+
+  footer { background: var(--dark); border-top: 0.5px solid rgba(255,255,255,0.08); text-align: center; padding: 1.5rem; font-size: 0.72rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.25); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .hero { grid-template-columns: 1fr; padding: 5rem 1.5rem 3rem; }
+    .hero::before { display: none; }
+    .hero-image { display: none; }
+    .about-grid, .certs-grid { grid-template-columns: 1fr; }
+    .project-bullets { grid-template-columns: 1fr; }
+    section { padding: 3.5rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+
+<nav>
+  <span class="nav-logo">G. Agwan</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="hero-eyebrow">SAP HR ABAP Developer · Software Engineer</p>
+    <h1 class="hero-name">Gaurav<br><em>Agwan</em></h1>
+    <p class="hero-tagline">3.4 years of hands-on expertise in SAP HR ABAP development — building robust HR integrations, infotype frameworks, and automated document workflows for global enterprise clients.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View My Work</button>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in Touch</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">3.4</span>
+        <span class="stat-label">Years exp.</span>
+      </div>
+      <div>
+        <span class="stat-num">15+</span>
+        <span class="stat-label">CRs delivered</span>
+      </div>
+      <div>
+        <span class="stat-num">8+</span>
+        <span class="stat-label">Countries supported</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="avatar-frame">
+      <span class="avatar-initials">GA</span>
+      <p class="avatar-cert">SAP Certified<br>Development Associate<br>ABAP · NetWeaver 7.5</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <p class="section-label">About me</p>
+  <h2 class="section-title">Engineering <em>enterprise HR<br>solutions</em> with precision</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div>
+      <p class="about-bio">I'm Gaurav Agwan, a Software Engineer at Bosch Global Software Technologies, Pune. With 3.4 years of specialised experience in SAP HR ABAP, I bridge complex business requirements with clean, scalable technical implementations across global rollouts.</p>
+      <p class="about-bio" style="margin-top:1rem;">My expertise spans the full SAP HR development lifecycle — from infotype framework design and custom reporting to payroll support and cross-country change request delivery. I've single-handedly led technical development and rollouts across 4 countries while supporting 8+ more.</p>
+      <p class="about-bio" style="margin-top:1rem;">Background in Electrical Engineering (B.E.) with multilingual communication skills across English, Hindi, and Marathi.</p>
+    </div>
+    <div class="skills-block">
+      <div class="skills-category">
+        <p class="skills-cat-label">ABAP Core</p>
+        <div class="skills-tags">
+          <span class="skill-tag">Data Dictionary</span>
+          <span class="skill-tag">Internal Tables</span>
+          <span class="skill-tag">ALV Reports</span>
+          <span class="skill-tag">OO ABAP</span>
+          <span class="skill-tag">BAPI & RFC</span>
+          <span class="skill-tag">Adobe Forms</span>
+          <span class="skill-tag">User Exits</span>
+          <span class="skill-tag">BAdIs</span>
+          <span class="skill-tag">Enhancement Framework</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <p class="skills-cat-label">SAP HR</p>
+        <div class="skills-tags">
+          <span class="skill-tag">Personnel Admin (PA)</span>
+          <span class="skill-tag">Org Management (OM)</span>
+          <span class="skill-tag">Infotype Framework</span>
+          <span class="skill-tag">HR Master Data</span>
+          <span class="skill-tag">Payroll</span>
+          <span class="skill-tag">Time Management</span>
+          <span class="skill-tag">Logical DB (PNP/PNPCE)</span>
+          <span class="skill-tag">HR Macros</span>
+          <span class="skill-tag">Cluster Tables</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <p class="skills-cat-label">Tools & Platforms</p>
+        <div class="skills-tags">
+          <span class="skill-tag">SAP NetWeaver 7.5</span>
+          <span class="skill-tag">TMS (SE09/SE10)</span>
+          <span class="skill-tag">SMT Ticketing</span>
+          <span class="skill-tag">SAP S/4HANA</span>
+          <span class="skill-tag">SAP Fiori</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="work">
+  <p class="section-label">Project highlight</p>
+  <h2 class="section-title">Building <em>Doc-Composer</em><br>at Bosch</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <p class="project-tag">SAP HR Integration · Bosch Global · 2022 – Present</p>
+      <h3 class="project-title">HR-DocComposer — Automated HR Document Generation</h3>
+      <p class="project-desc">Integrated the XFT Document Composer product into Bosch's SAP HR systems, enabling HR colleagues across multiple countries to auto-generate customised documents — contracts, compensation letters, and more — directly from SAP infotype data. Served as the sole technical developer throughout the project lifecycle.</p>
+      <ul class="project-bullets">
+        <li>Email automation with pop-up log history</li>
+        <li>Template-based reusable document generation</li>
+        <li>GDPR-compliant data privacy & audit trails</li>
+        <li>Workflow integration for document approvals</li>
+        <li>15+ change requests across HU, RO, JP, IT, FR, DE, AT, NL</li>
+        <li>Rollout delivery for 4 countries end-to-end</li>
+        <li>Support coverage across 8+ countries</li>
+        <li>Custom DDIC objects and SAP HR enhancements</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <p class="section-label">Experience</p>
+  <h2 class="section-title">Where I've<br><em>grown my craft</em></h2>
+  <div class="divider"></div>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <span class="exp-year">Jul 2022 – Present</span>
+      <div>
+        <p class="exp-role">Software Engineer</p>
+        <p class="exp-company">Bosch Global Software Technologies · Pune, India</p>
+        <p class="exp-desc">Working as the sole ABAP HR developer on the HR-IT Doc-Composer automation project. Responsible for end-to-end RICEF development, client communication across multiple countries, change request delivery, support ticket resolution via SMT, and successful rollouts in 4 countries. Clients include NASP and GASP across multiple geographies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certs-section" id="certs">
+  <p class="section-label">Certifications & achievements</p>
+  <h2 class="section-title">Recognised <em>expertise</em><br>& milestones</h2>
+  <div class="divider"></div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <p class="cert-icon">✦ SAP</p>
+      <p class="cert-title">SAP Certified Development Associate — ABAP with SAP NetWeaver 7.50</p>
+      <p class="cert-sub">Verified on Credly · Official SAP Certification</p>
+    </div>
+    <div class="cert-card">
+      <p class="cert-icon">✦ S/4HANA</p>
+      <p class="cert-title">SAP S/4HANA & SAP Fiori Development Training</p>
+      <p class="cert-sub">Completed internal Bosch training programme</p>
+    </div>
+    <div class="cert-card">
+      <p class="cert-icon">✦ ABAP</p>
+      <p class="cert-title">Udemy — SAP ABAP Programming (Peter Moxon Course)</p>
+      <p class="cert-sub">Comprehensive ABAP programming certification</p>
+    </div>
+    <div class="cert-card">
+      <p class="cert-icon">✦ AI</p>
+      <p class="cert-title">National Conference — Artificial Intelligence & Expert Systems (ABMSAHT-2020)</p>
+      <p class="cert-sub">Presentation & participation · Sponsored by CSIR at SCOE</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <p class="section-label">Get in touch</p>
+  <h2 class="section-title">Let's connect<br>& <em>collaborate</em></h2>
+  <p class="contact-desc">Open to new SAP opportunities, collaborations, and technical discussions. Feel free to reach out via email or connect on LinkedIn.</p>
+  <a href="mailto:agwangaurav2209@gmail.com" class="contact-email">agwangaurav2209@gmail.com</a>
+  <p class="contact-phone">+91 93708 41926</p>
+  <ul class="social-links">
+    <li><a href="https://www.linkedin.com/in/gaurav-agwan-ba3a711b2" target="_blank">LinkedIn</a></li>
+    <li><a href="https://www.credly.com/badges/0239fa5c-cb62-4851-a00b7a94186d8f8a/public_url" target="_blank">Credly</a></li>
+  </ul>
+  <div class="contact-meta">
+    <div class="meta-item">Location <span>Pune, India</span></div>
+    <div class="meta-item">Citizenship <span>Indian</span></div>
+    <div class="meta-item">Languages <span>English · Hindi · Marathi</span></div>
+    <div class="meta-item">Passport <span>Available</span></div>
+  </div>
+</section>
+
+<footer>&copy; 2026 Gaurav Bhimrao Agwan — All rights reserved</footer>
